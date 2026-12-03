@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-50: #f0f7ff;
+  --brand-100: #e0efff;
+  --brand-200: #b9dbff;
+  --brand-300: #7bb8fa;
+  --brand-400: #3d92f2;
+  --brand-500: #1b6fd8;
+  --brand-600: #1457ad;
+  --brand-700: #104385;
+  --brand-800: #0d3364;
+  --brand-900: #0a2649;
+  --ink: #12233d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.anim-float {
+  animation: floatY 6s ease-in-out infinite;
+}
+
+.anim-fade-up {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.anim-glow {
+  animation: softGlow 3.2s ease-in-out infinite;
+}
+
+.delay-1 {
+  animation-delay: 0.12s;
+}
+.delay-2 {
+  animation-delay: 0.24s;
+}
+.delay-3 {
+  animation-delay: 0.36s;
+}
+.delay-4 {
+  animation-delay: 0.48s;
+}
+
+.card-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px -18px rgba(13, 51, 100, 0.35);
+}
+
+.light-dot {
+  transition: all 0.4s ease;
+}
+.group:hover .light-dot {
+  filter: drop-shadow(0 0 6px rgba(255, 214, 120, 0.95));
+}
